@@ -14,6 +14,7 @@ public:
     float volume() const;
     uint32_t delay() const;
     void setVolume(float value);
+    void setVolumeSilently(float value);
     void setDelay(uint32_t ms);
     void setDirectPlayback(bool direct, bool isDefault);
     void updateStatus(const BufferStatistics& buffer, float level, const QString& error);

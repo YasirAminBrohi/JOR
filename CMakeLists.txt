@@ -25,6 +25,7 @@ add_library(duosound_core
   src/audio/SettingsRoutingJournal.cpp
   src/devices/DeviceManager.cpp
   src/devices/BluetoothManager.cpp
+  src/devices/WindowsAudioRouting.cpp
   src/utils/Logger.cpp
   src/utils/ConfigManager.cpp
 )

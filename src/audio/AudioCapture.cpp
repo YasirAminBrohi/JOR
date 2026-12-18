@@ -21,7 +21,7 @@ float pcmSample(const BYTE* p, uint16_t bits, bool floating) {
 }
 }
 AudioCapture::~AudioCapture() { stop(); }
-bool AudioCapture::startLoopback(const QString& endpointId, std::function<void(const float*, uint32_t)> sink, QString& error) { if (running_) { error="Capture is already running."; return false; } endpointId_=endpointId; sink_=std::move(sink); if (!initialize(error)) { stop(); return false; } running_=true; thread_=std::thread(&AudioCapture::run,this); return true; }
+bool AudioCapture::startLoopback(const QString& endpointId, std::function<void(const float*, uint32_t)> sink, QString& error) { if (running_) { error="Capture is already running."; return false; } endpointId_=endpointId; sink_=std::move(sink); if (!initialize(error)) { stop(); return false; } HRESULT hr=client_->Start();if(FAILED(hr)){error=QString("Could not start capture (0x%1).").arg(static_cast<quint32>(hr),8,16,QChar('0'));stop();return false;} running_=true; thread_=std::thread(&AudioCapture::run,this); return true; }
 bool AudioCapture::initialize(QString& error) {
     ComPtr<IMMDeviceEnumerator> e;
     HRESULT hr=CoCreateInstance(__uuidof(MMDeviceEnumerator),nullptr,CLSCTX_ALL,__uuidof(IMMDeviceEnumerator),reinterpret_cast<void**>(e.put()));
@@ -37,7 +37,6 @@ bool AudioCapture::initialize(QString& error) {
 }
 void AudioCapture::run() {
     CoInitializeEx(nullptr,COINIT_MULTITHREADED);
-    HRESULT hr=client_->Start(); if(FAILED(hr)){ Logger::error("Capture start failed."); running_=false; CoUninitialize(); return; }
     const uint32_t bytesPerSample=std::max<uint16_t>(1,nativeFormat_->wBitsPerSample/8); const uint32_t block=nativeFormat_->nBlockAlign;
     while(running_) { const DWORD wait=WaitForSingleObject(event_,200); if(wait!=WAIT_OBJECT_0) continue; UINT32 packets=0; while(running_ && SUCCEEDED(capture_->GetNextPacketSize(&packets)) && packets) { BYTE* raw=nullptr; UINT32 frames=0; DWORD flags=0; if(FAILED(capture_->GetBuffer(&raw,&frames,&flags,nullptr,nullptr))) break; if(static_cast<size_t>(frames)*format_.channels>converted_.size()){capture_->ReleaseBuffer(frames);Logger::warning("Capture packet exceeded the preallocated buffer and was dropped.");continue;} if(flags&AUDCLNT_BUFFERFLAGS_SILENT) std::fill_n(converted_.begin(),static_cast<size_t>(frames)*format_.channels,0.0f); else for(UINT32 f=0;f<frames;++f) for(uint16_t c=0;c<format_.channels;++c) converted_[static_cast<size_t>(f)*format_.channels+c]=pcmSample(raw+static_cast<size_t>(f)*block+c*bytesPerSample,format_.bitsPerSample,format_.floatingPoint); if(sink_) sink_(converted_.data(),frames); capture_->ReleaseBuffer(frames); }
     }

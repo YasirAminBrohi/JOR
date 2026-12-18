@@ -1,5 +1,11 @@
 # Development status
 
+## Driverless primary routing
+
+JOR now uses a selected physical endpoint as the Windows default and loopback source, and renders only to other selected endpoints. `WindowsAudioRouting` uses the undocumented `IPolicyConfig::SetDefaultEndpoint` COM interface, verifies each role, and reports failure; it is not a supported SDK contract. The persisted role journal is integrated for rollback/recovery. Primary volume is controlled with `IAudioEndpointVolume` and conditionally restored. Changes to the multimedia default during sharing stop the session. These features require Windows/hardware validation; apps pinned to specific endpoints are outside this routing model.
+
+Debug and Release automated tests passed (2/2 in each). A real Release switch-and-restore probe succeeded. With Wave Pro and RONIN active, a short Windows test sound was issued with each as primary; the engine reported nonzero captured and secondary-render frames in both cases, and the original Realtek default was restored. This checks stream activity, not audible quality, speaker silence, long-term stability, drift or the full acceptance matrix. An initial Release probe crashed due to compiler devirtualization of a private COM interface; the corrected COM ABI call passed the repeated probe.
+
 ## Exclusive routing work in progress
 
 - Added a platform-independent transaction and persistent journal for saving, switching and restoring the three playback-role endpoint IDs. Recovery refuses to overwrite a default that the user changed after activation. The journal is retained if rollback fails. Mock backend tests exercise activation, restart recovery and partial-failure rollback.

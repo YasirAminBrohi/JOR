@@ -13,4 +13,10 @@ inline bool validateRouting(const std::vector<DeviceInfo>& outputs, const QStrin
     return true;
 }
 inline bool isDirectPlayback(const QString& endpointId, const QString& captureId) { return endpointId == captureId; }
+inline QString selectPrimary(const std::vector<DeviceInfo>& outputs, const QString& currentDefault, const QString& requested, bool explicitChoice) {
+    if(outputs.empty())return {};
+    if(explicitChoice){for(const auto& output:outputs)if(output.id==requested)return output.id;return {};}
+    for(const auto& output:outputs)if(output.id==currentDefault)return output.id;
+    return outputs.front().id;
+}
 }

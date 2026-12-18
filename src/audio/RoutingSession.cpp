@@ -4,7 +4,7 @@ namespace {
 constexpr std::array<PlaybackRole, 3> roles{PlaybackRole::Console, PlaybackRole::Multimedia, PlaybackRole::Communications};
 }
 bool RoutingSession::begin(const QString& target, QString& error) {
-    if (target.isEmpty()) { error="A virtual output endpoint is required."; return false; }
+    if (target.isEmpty()) { error="A primary playback endpoint is required."; return false; }
     RoutingSnapshot existing; bool present=false;
     if (!journal_.load(existing,present,error)) return false;
     if (present) { error="A previous audio routing session requires recovery first."; return false; }

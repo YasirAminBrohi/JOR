@@ -4,6 +4,7 @@
 #include <QLabel>
 #include <QProgressBar>
 #include <QSlider>
+#include <QSignalBlocker>
 
 namespace duosound {
 DeviceCard::DeviceCard(const DeviceInfo& device,QWidget* parent):QFrame(parent),device_(device){
@@ -13,6 +14,7 @@ DeviceCard::DeviceCard(const DeviceInfo& device,QWidget* parent):QFrame(parent),
     connect(select_,&QCheckBox::toggled,this,[this](bool on){emit selectionChanged(device_.id,on);});connect(volume_,&QSlider::valueChanged,this,[this](int v){emit volumeChanged(device_.id,v/100.0f);});connect(delay_,&QSlider::valueChanged,this,[this](int v){emit delayChanged(device_.id,static_cast<uint32_t>(v));});
 }
 bool DeviceCard::selected() const{return select_->isChecked();}void DeviceCard::setSelected(bool s){select_->setChecked(s);}float DeviceCard::volume() const{return volume_->value()/100.0f;}uint32_t DeviceCard::delay() const{return delay_->value();}void DeviceCard::setVolume(float v){volume_->setValue(qRound(v*100));}void DeviceCard::setDelay(uint32_t v){delay_->setValue(static_cast<int>(std::min(v,1000u)));}
-void DeviceCard::updateStatus(const BufferStatistics& b,float level,const QString& error){meter_->setValue(qBound(0,qRound(level*100),100));health_->setText(error.isEmpty()?QString("%1 • queue %2 frames • drops %3").arg(device_.stateText()).arg(b.queuedFrames).arg(b.droppedFrames):error);}
-void DeviceCard::setDirectPlayback(bool direct, bool isDefault){volume_->setEnabled(!direct);delay_->setEnabled(!direct);meter_->setEnabled(!direct);health_->setText(direct ? (isDefault ? "Direct Playback — System Default" : "Direct Playback — Capture Source") : device_.stateText());setToolTip(direct ? "Windows plays this source directly. JOR cannot change its volume or delay; use Windows volume. Deselecting it does not mute Windows playback." : QString());}
+void DeviceCard::updateStatus(const BufferStatistics& b,float level,const QString& error){meter_->setValue(qBound(0,qRound(level*100),100));health_->setText(error.isEmpty()?QString("JOR Playback • %1 • queue %2 • drops %3").arg(device_.stateText()).arg(b.queuedFrames).arg(b.droppedFrames):error);}
+void DeviceCard::setVolumeSilently(float value){QSignalBlocker blocker(volume_);setVolume(value);}
+void DeviceCard::setDirectPlayback(bool direct, bool isDefault){volume_->setEnabled(true);delay_->setEnabled(!direct);meter_->setEnabled(!direct);health_->setText(direct ? (isDefault ? "Direct Playback — System Default" : "Direct Playback — Primary") : "JOR Playback");setToolTip(direct ? "Windows plays this device directly. Volume changes its Windows endpoint level; delay cannot be applied to direct playback." : "JOR renders captured audio to this output.");}
 }
