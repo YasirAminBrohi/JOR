@@ -12,6 +12,8 @@ Choose the Windows default endpoint as the capture source in the dashboard. If s
 
 **Exclusive headphone-only routing is not implemented.** Loopback capture does not suppress the original playback: if speakers are the capture source they can remain audible. JOR warns before starting in that situation. A properly functioning virtual render endpoint can instead be set as the Windows default and selected as the capture source; JOR does not supply or install such a driver. Source selection must match the Windows default, and JOR stops sharing if the default changes. Applications explicitly routed to other endpoints may still play there. No Windows routing or volume settings are changed by JOR.
 
+The routing transaction and crash-recovery code is currently an isolated, mock-tested foundation; it is not connected to live Windows defaults and does not implement exclusive routing. Driver and signing prerequisites are documented in [docs/VIRTUAL_AUDIO.md](docs/VIRTUAL_AUDIO.md).
+
 Windows controls the direct endpoint's volume; JOR's master and per-device volume affect mirrored outputs only. JOR cannot delay direct playback. It can add delay to a mirrored output, so if the direct headset is slower than the mirrored headset the latter can be delayed, but the reverse cannot be corrected in this mode.
 
 ## Requirements and build

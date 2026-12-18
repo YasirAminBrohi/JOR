@@ -1,5 +1,12 @@
 # Development status
 
+## Exclusive routing work in progress
+
+- Added a platform-independent transaction and persistent journal for saving, switching and restoring the three playback-role endpoint IDs. Recovery refuses to overwrite a default that the user changed after activation. The journal is retained if rollback fails. Mock backend tests exercise activation, restart recovery and partial-failure rollback.
+- This layer is not connected to Windows or the application: there is no verified virtual endpoint or production-signed driver package, and no validated Windows default-setting backend. No audio settings are changed by this work. Exclusive routing, installation, and real Windows/hardware validation remain incomplete.
+- VS 2026 Community and MSVC 14.51 are installed. The WDK build directory was not found. See docs/VIRTUAL_AUDIO.md for the installation and signing requirements.
+- Debug and Release builds passed both automated tests (`audio_core`, `routing_session`). The routing tests use a fake backend, not Windows default-device changes. `dist/JOR.exe` was locked by a running process, so the Release package was created in `dist-update` instead. No physical Bluetooth or driver test was performed.
+
 ## Critical audio investigation
 
 - Endpoint loopback duplicates the mix and does not stop the original endpoint. The previous direct-playback design therefore cannot guarantee exclusive playback when the source is an unselected physical endpoint. No virtual driver is bundled; JOR now warns about this and rejects a capture source that differs from the Windows default. It stops when the default changes; it does not modify Windows routing, so there is nothing to restore.

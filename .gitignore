@@ -1,6 +1,7 @@
 /build/
 /build-*/
 /dist/
+/dist-*/
 /.vs/
 CMakeUserPresets.json
 *.user

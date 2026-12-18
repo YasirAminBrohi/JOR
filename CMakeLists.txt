@@ -21,6 +21,8 @@ add_library(duosound_core
   src/audio/AudioRenderer.cpp
   src/audio/AudioSynchronizer.cpp
   src/audio/AudioEngine.cpp
+  src/audio/RoutingSession.cpp
+  src/audio/SettingsRoutingJournal.cpp
   src/devices/DeviceManager.cpp
   src/devices/BluetoothManager.cpp
   src/utils/Logger.cpp
@@ -49,5 +51,8 @@ enable_testing()
 add_executable(duosound-tests tests/AudioCoreTests.cpp)
 target_link_libraries(duosound-tests PRIVATE duosound_core)
 add_test(NAME audio_core COMMAND duosound-tests)
+add_executable(jor-routing-tests tests/RoutingSessionTests.cpp)
+target_link_libraries(jor-routing-tests PRIVATE duosound_core)
+add_test(NAME routing_session COMMAND jor-routing-tests)
 
 install(TARGETS DuoSound RUNTIME DESTINATION .)
