@@ -5,6 +5,11 @@ namespace duosound {
 void AudioResampler::configure(uint32_t inputRate, uint16_t inputChannels, uint32_t outputRate, uint16_t outputChannels, uint32_t) {
     inRate_ = inputRate; outRate_ = outputRate; inChannels_ = inputChannels; outChannels_ = outputChannels; phase_ = 0.0;
 }
+uint32_t AudioResampler::requiredInputFrames(uint32_t outputFrames,double adjustment) const noexcept {
+    if(!outputFrames || !outRate_)return 0;
+    const double last=phase_+static_cast<double>(outputFrames-1)*(static_cast<double>(inRate_)/outRate_)*adjustment;
+    return static_cast<uint32_t>(std::floor(last))+2;
+}
 uint32_t AudioResampler::process(const float* source, uint32_t sourceFrames, float* destination, uint32_t capacity, double adjustment, uint32_t& consumed) noexcept {
     consumed = 0;
     if (!source || !destination || sourceFrames < 2) return 0;

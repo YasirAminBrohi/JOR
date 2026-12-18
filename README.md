@@ -2,6 +2,8 @@
 
 **JOR** means “connect.” Powered by **ZAVNI**.
 
+The desktop interface includes Home, Devices, Settings and About pages, with the supplied JOR and ZAVNI logos embedded as Qt resources. Settings supports dark, light and system themes, live-signal animation and optional minimize-to-tray behavior. Diagnostics can be exported from Settings.
+
 JOR is a native Windows 11 C++20/Qt 6 audio-sharing utility. Windows plays directly to one selected primary endpoint; JOR captures its shared-mode mix and mirrors it to the other selected endpoints. Bluetooth Classic A2DP headphones and wired outputs can participate.
 
 ## Routing and safety
@@ -19,7 +21,7 @@ The primary volume slider controls its Windows endpoint volume. JOR restores a c
 ## Requirements and build
 
 - Windows 11 x64, a Bluetooth adapter/driver able to maintain the desired A2DP streams
-- CMake 3.24+, Qt 6 Widgets, a C++20 compiler (MSVC is the intended release compiler)
+- CMake 3.24+, Qt 6 Widgets and SVG, a C++20 compiler (MSVC is the intended release compiler)
 
 ```powershell
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
@@ -43,5 +45,6 @@ To produce a portable Qt package after a Release build, run `scripts/deploy.ps1`
 - WASAPI endpoint clocks do not expose the actual acoustic latency inside Bluetooth earbuds. The delay is therefore user-configured; adaptive resampling corrects stream-clock drift only.
 - Exclusive-mode or protected content may be unavailable to loopback capture. Hands-free profile switching changes endpoint format and can interrupt playback.
 - A short automated stream-activity check with Wave Pro and RONIN has been run, but listening quality, synchronization, long playback, and the full hardware acceptance matrix remain unverified.
+- The displayed missing-input-frame count includes startup and times when Windows sends no loopback packets during silence. It is not a direct count of audible glitches.
 
 See [docs/TESTING.md](docs/TESTING.md), [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md), and [DEVELOPMENT.md](DEVELOPMENT.md).

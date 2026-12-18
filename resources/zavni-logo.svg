@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1254" height="1254" viewBox="0 0 1254 1254" role="img" aria-label="ZAVNI monogram">
+  <defs>
+    <linearGradient id="charcoal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#272b2e"/>
+      <stop offset="1" stop-color="#222629"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="1" x2="0.95" y2="0">
+      <stop offset="0" stop-color="#064bff"/>
+      <stop offset="0.53" stop-color="#008bff"/>
+      <stop offset="1" stop-color="#05b8fa"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#charcoal)">
+    <path d="M 630 554 L 629 555 L 628 554 L 612 554 L 611 555 L 606 554 L 528 554 L 527 555 L 517 554 L 254 839 L 591 839 L 664 762 L 439 762 L 438 761 L 535 656 L 625 561 Z"/><path d="M 324 525 L 659 525 L 692 558 L 695 559 L 795 451 L 394 451 Z"/><path d="M 901 524 L 821 608 L 821 758 L 820 759 L 657 596 L 538 724 L 531 733 L 532 732 L 534 733 L 539 733 L 540 732 L 573 732 L 574 733 L 583 733 L 584 732 L 628 732 L 658 702 L 797 844 L 888 844 L 889 843 L 902 844 Z"/>
+  </g>
+  <g fill="url(#blue)">
+    <path d="M 988 375 L 918 375 L 899 389 L 790 502 L 722 575 L 716 583 L 762 628 Z"/>
+  </g>
+</svg>

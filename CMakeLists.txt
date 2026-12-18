@@ -11,7 +11,7 @@ if (NOT WIN32)
   message(FATAL_ERROR "JOR uses WASAPI and must be built on Windows.")
 endif()
 
-find_package(Qt6 6.4 REQUIRED COMPONENTS Core Gui Widgets)
+find_package(Qt6 6.4 REQUIRED COMPONENTS Core Gui Widgets Svg SvgWidgets)
 
 add_library(duosound_core
   src/audio/AudioBuffer.cpp
@@ -39,9 +39,9 @@ else()
 endif()
 
 add_executable(DuoSound WIN32
-  src/main.cpp src/ui/MainWindow.cpp src/ui/DeviceCard.cpp src/ui/SettingsWindow.cpp
-  include/DuoSound/MainWindow.h include/DuoSound/DeviceCard.h include/DuoSound/SettingsWindow.h)
-target_link_libraries(DuoSound PRIVATE duosound_core Qt6::Gui Qt6::Widgets)
+  src/main.cpp src/ui/MainWindow.cpp src/ui/DeviceCard.cpp src/ui/SettingsWindow.cpp src/ui/AudioRoutingView.cpp resources/jor.rc
+  include/DuoSound/MainWindow.h include/DuoSound/DeviceCard.h include/DuoSound/SettingsWindow.h include/DuoSound/AudioRoutingView.h resources/assets.qrc)
+target_link_libraries(DuoSound PRIVATE duosound_core Qt6::Gui Qt6::Widgets Qt6::Svg Qt6::SvgWidgets)
 set_target_properties(DuoSound PROPERTIES OUTPUT_NAME JOR)
 
 add_executable(duosound-cli src/cli_main.cpp)

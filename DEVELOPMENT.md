@@ -1,5 +1,14 @@
 # Development status
 
+## Desktop redesign
+
+- Added sidebar navigation, compact device rows, routing diagram, status and session metrics, light/dark/system themes, diagnostics export, minimize-to-tray and persistent window geometry. JOR PNG and ZAVNI SVG are embedded without modifying the supplied files; the Windows icon is generated from the supplied JOR image.
+- Routing visualization uses the actual selected endpoints and output peak levels. The primary endpoint has no measured signal meter; acoustic latency is not measured. Only available controls are exposed; automatic reconnect, start with Windows and buffer-size controls remain unimplemented.
+- Underrun investigation: the ring buffer increments `underrunFrames` for every requested input frame not available. This includes startup and loopback periods without packets, so it is not a reliable count of audible glitches. The renderer previously asked for an extra 1% plus three frames on every callback; it now requests the minimum interpolation input based on its current phase and rate. Missing frames are still counted and displayed, not reset or hidden.
+- A separate approved UI reference was not present in the supplied files; implementation follows the written brief and supplied original logos. Audio listening quality, long-session behavior and high-DPI/multi-monitor testing still require hardware validation.
+- Debug and Release builds and the two automated tests passed. Home, Devices, Settings and About were inspected in the running Debug app; dark and light themes and device selection/options were exercised. Screenshots are under `docs/screenshots`. The existing `dist/JOR.exe` was initially in use; after it closed, the portable package was refreshed in `dist`.
+- The deployment script now follows PE imports from the app and deployed Qt plugins to include matching MSYS2/MinGW runtime DLLs. A clean-machine installation test has not been performed.
+
 ## Driverless primary routing
 
 JOR now uses a selected physical endpoint as the Windows default and loopback source, and renders only to other selected endpoints. `WindowsAudioRouting` uses the undocumented `IPolicyConfig::SetDefaultEndpoint` COM interface, verifies each role, and reports failure; it is not a supported SDK contract. The persisted role journal is integrated for rollback/recovery. Primary volume is controlled with `IAudioEndpointVolume` and conditionally restored. Changes to the multimedia default during sharing stop the session. These features require Windows/hardware validation; apps pinned to specific endpoints are outside this routing model.
