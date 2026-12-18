@@ -51,6 +51,7 @@ private:
     WAVEFORMATEX* nativeFormat_ = nullptr;
     uint32_t bufferFrames_ = 0;
     std::vector<float> inputScratch_, outputScratch_;
+    uint32_t bufferedInputFrames_ = 0;
     mutable std::mutex errorMutex_;
     QString lastError_;
 };

@@ -8,7 +8,9 @@ JOR is a native Windows 11 C++20/Qt 6 utility that loopback-captures the current
 
 `default Windows render endpoint → WASAPI loopback → float distributor → one buffer/resampler/render thread per target`
 
-Choose a capture endpoint in the dashboard. If selected as a participant, it plays directly through Windows and counts toward the two-device minimum. JOR never creates a render stream on its capture endpoint, avoiding feedback. Select the default headset as capture source and select it plus the second headset as outputs. Applications must actually play to the chosen source; selecting a non-default source does not redirect their audio. The source can still play even when its checkbox is cleared.
+Choose the Windows default endpoint as the capture source in the dashboard. If selected as a participant, it plays directly through Windows. JOR never creates a render stream on its capture endpoint, avoiding feedback. Select the default headset as capture source and select it plus the second headset as outputs. Applications must actually play to the chosen source. The source can still play even when its checkbox is cleared.
+
+**Exclusive headphone-only routing is not implemented.** Loopback capture does not suppress the original playback: if speakers are the capture source they can remain audible. JOR warns before starting in that situation. A properly functioning virtual render endpoint can instead be set as the Windows default and selected as the capture source; JOR does not supply or install such a driver. Source selection must match the Windows default, and JOR stops sharing if the default changes. Applications explicitly routed to other endpoints may still play there. No Windows routing or volume settings are changed by JOR.
 
 Windows controls the direct endpoint's volume; JOR's master and per-device volume affect mirrored outputs only. JOR cannot delay direct playback. It can add delay to a mirrored output, so if the direct headset is slower than the mirrored headset the latter can be delayed, but the reverse cannot be corrected in this mode.
 

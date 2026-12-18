@@ -22,5 +22,6 @@ private:
     QLabel* status_ = nullptr; QTextEdit* diagnostics_ = nullptr; QTimer timer_; QSystemTrayIcon tray_;
     std::vector<DeviceCard*> cards_;
     QComboBox* captureSource_ = nullptr;
+    QString defaultAtStart_;
 };
 }

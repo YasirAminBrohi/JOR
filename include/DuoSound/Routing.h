@@ -9,7 +9,7 @@ inline bool validateRouting(const std::vector<DeviceInfo>& outputs, const QStrin
     for (const auto& output : outputs) {
         if (output.id.isEmpty() || !ids.insert(output.id).second) { error="Each selected output must be a distinct available endpoint."; return false; }
     }
-    if (ids.size() < 2) { error="Select at least two participating output devices."; return false; }
+    if (ids.empty()) { error="Select at least one output device."; return false; }
     return true;
 }
 inline bool isDirectPlayback(const QString& endpointId, const QString& captureId) { return endpointId == captureId; }

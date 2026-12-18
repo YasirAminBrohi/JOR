@@ -1,5 +1,13 @@
 # Development status
 
+## Critical audio investigation
+
+- Endpoint loopback duplicates the mix and does not stop the original endpoint. The previous direct-playback design therefore cannot guarantee exclusive playback when the source is an unselected physical endpoint. No virtual driver is bundled; JOR now warns about this and rejects a capture source that differs from the Windows default. It stops when the default changes; it does not modify Windows routing, so there is nothing to restore.
+- The previous resampler discarded unconsumed input every callback. It now reports consumption and preserves the remaining samples and fractional phase across render callbacks. A callback-boundary continuity test covers this defect. It remains a linear interpolator without anti-alias filtering for downsampling.
+- Unknown or malformed mix formats are rejected, extended PCM/float tags and valid-bit fields are checked, float NaNs are sanitized, 32-bit integer conversion avoids overflow, and mono output averages stereo input. Surround formats remain unsupported.
+- Process loopback can exclude JOR's process tree but does not redirect or suppress the original output; it is not implemented. A real virtual render driver is required for the requested exclusive architecture. Microsoft's SysVAD sample does not provide a working loopback mix by itself. Driver development, signing, installation and hardware validation remain outstanding; see docs/VIRTUAL_AUDIO.md.
+- The five requested hardware acceptance scenarios, uninterrupted playback, acoustic delay, and noise measurements remain unverified. These changes do not establish that all distortion or the reported hardware routing bug is resolved.
+
 ## Routing update
 
 The selected capture endpoint can participate through direct Windows playback. The engine compares endpoint IDs and never opens a renderer on the capture source. The GUI exposes capture-source selection, and direct playback volume and delay controls are disabled. Source selection stays fixed during sharing. Default changes do not change the active capture endpoint. Virtual endpoint investigation: see docs/VIRTUAL_AUDIO.md. Physical two-headphone playback remains unverified.
