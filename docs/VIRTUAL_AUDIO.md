@@ -1,0 +1,5 @@
+# Virtual audio endpoint investigation
+
+A virtual render endpoint could be set as the Windows default and used as JOR's capture source. Windows applications would play into that software endpoint; JOR would capture its mix and render to both physical headphones, providing independent gain and delay for both. The virtual source itself must never be rendered back into. No laptop speaker is needed, provided apps are routed to the virtual endpoint and no other software forwards it to speakers.
+
+This requires a separately installed Windows audio driver or compatible existing virtual endpoint. Microsoft's [SysVAD sample](https://learn.microsoft.com/en-us/samples/microsoft/windows-driver-samples/sysvad-virtual-audio-device-driver-sample/) demonstrates a virtual audio driver, but its sample loopback generates a tone rather than a real mix; it is not a drop-in production driver. A real implementation needs proper audio transport, driver signing, installation, security, reliability and hardware testing. JOR does not install a virtual driver. If a suitable virtual endpoint is already installed, select it as capture source and select both physical devices as outputs.

@@ -1,0 +1,7 @@
+#include "DuoSound/AudioEngine.h"
+#include "DuoSound/DeviceManager.h"
+#include <QCoreApplication>
+#include <QTextStream>
+#include <windows.h>
+using namespace duosound;
+int main(int argc,char** argv){CoInitializeEx(nullptr,COINIT_MULTITHREADED);QCoreApplication app(argc,argv);QTextStream out(stdout),err(stderr);DeviceManager dm;const auto devices=dm.outputDevices();out<<"Available active render endpoints:\n";for(int i=0;i<static_cast<int>(devices.size());++i)out<<i<<": "<<devices[i].name<<" ["<<devices[i].type<<"] "<<devices[i].mixFormat.description()<<(devices[i].isDefault?" (system default; direct playback when used as capture source)":"")<<"\n";if(argc<3){out<<"\nUsage: jor-cli <output-index-a> <output-index-b> [additional indices]\nThe default endpoint is loopback-captured and may participate through direct playback. Press Ctrl+C to stop.\n";CoUninitialize();return 0;}std::vector<DeviceInfo> chosen;for(int i=1;i<argc;++i){bool ok=false;int index=QString::fromLocal8Bit(argv[i]).toInt(&ok);if(!ok||index<0||index>=static_cast<int>(devices.size())){err<<"Invalid endpoint index: "<<argv[i]<<"\n";CoUninitialize();return 2;}chosen.push_back(devices[index]);}AudioEngine engine;QString error;if(!engine.start(chosen,dm.defaultOutputDevice().id,error)){err<<"Could not start sharing: "<<error<<"\n";CoUninitialize();return 1;}out<<"Sharing started. Press Ctrl+C to stop.\n";return app.exec();}
