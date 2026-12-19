@@ -35,7 +35,7 @@ private:
     QComboBox* captureSource_ = nullptr;
     QString defaultAtStart_;
     QString cachedDefaultId_;
-    QStackedWidget* pages_ = nullptr; QScrollArea* devicesScroll_ = nullptr; QVBoxLayout* homeDeviceLayout_ = nullptr; QVBoxLayout* manageDeviceLayout_ = nullptr;
+    QStackedWidget* pages_ = nullptr; QScrollArea* devicesScroll_ = nullptr; QScrollArea* homeScroll_ = nullptr; QScrollArea* manageScroll_ = nullptr; QWidget* deviceList_ = nullptr; QVBoxLayout* homeDeviceLayout_ = nullptr; QVBoxLayout* manageDeviceLayout_ = nullptr;
     AudioRoutingView* routingView_ = nullptr; QLabel* count_ = nullptr; QLabel* formatLabel_ = nullptr; QLabel* sessionLabel_ = nullptr; QLabel* liveLabel_ = nullptr; QLabel* masterValue_ = nullptr;
     std::vector<QPushButton*> navigation_; QElapsedTimer sessionTimer_; bool minimizeToTray_ = false;
 };

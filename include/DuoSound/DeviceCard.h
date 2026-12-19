@@ -18,8 +18,10 @@ public:
     void setDelay(uint32_t ms);
     void setDirectPlayback(bool direct, bool isDefault);
     void updateStatus(const BufferStatistics& buffer, float level, const QString& error);
+    void clearTelemetry();
     void setExpanded(bool expanded);
     QString deviceName() const { return device_.name; }
+    bool isHeadphone() const;
 signals:
     void selectionChanged(const QString&, bool);
     void volumeChanged(const QString&, float);
@@ -28,6 +30,6 @@ private:
     DeviceInfo device_;
     QCheckBox* select_ = nullptr; QSlider* volume_ = nullptr; QSlider* delay_ = nullptr;
     QLabel* format_ = nullptr; QLabel* health_ = nullptr; QProgressBar* meter_ = nullptr;
-    QLabel* volumeValue_ = nullptr; QLabel* delayValue_ = nullptr; QLabel* bufferLabel_ = nullptr; QWidget* details_ = nullptr; QPushButton* resetDelay_ = nullptr;
+    QLabel* volumeValue_ = nullptr; QLabel* delayValue_ = nullptr; QLabel* bufferLabel_ = nullptr; QWidget* details_ = nullptr; QWidget* delayControls_ = nullptr; QPushButton* resetDelay_ = nullptr; QPushButton* options_ = nullptr;
 };
 }

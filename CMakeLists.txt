@@ -39,7 +39,7 @@ else()
 endif()
 
 add_executable(DuoSound WIN32
-  src/main.cpp src/ui/MainWindow.cpp src/ui/DeviceCard.cpp src/ui/SettingsWindow.cpp src/ui/AudioRoutingView.cpp resources/jor.rc
+  src/main.cpp src/ui/MainWindow.cpp src/ui/DeviceCard.cpp src/ui/SettingsWindow.cpp src/ui/AudioRoutingView.cpp src/ui/Branding.cpp resources/jor.rc
   include/DuoSound/MainWindow.h include/DuoSound/DeviceCard.h include/DuoSound/SettingsWindow.h include/DuoSound/AudioRoutingView.h resources/assets.qrc)
 target_link_libraries(DuoSound PRIVATE duosound_core Qt6::Gui Qt6::Widgets Qt6::Svg Qt6::SvgWidgets)
 set_target_properties(DuoSound PROPERTIES OUTPUT_NAME JOR)
@@ -55,5 +55,10 @@ add_test(NAME audio_core COMMAND duosound-tests)
 add_executable(jor-routing-tests tests/RoutingSessionTests.cpp)
 target_link_libraries(jor-routing-tests PRIVATE duosound_core)
 add_test(NAME routing_session COMMAND jor-routing-tests)
+add_executable(jor-ui-tests tests/RoutingViewTests.cpp src/ui/AudioRoutingView.cpp include/DuoSound/AudioRoutingView.h resources/assets.qrc)
+target_include_directories(jor-ui-tests PRIVATE include)
+target_link_libraries(jor-ui-tests PRIVATE Qt6::Widgets Qt6::Svg)
+add_test(NAME routing_view COMMAND jor-ui-tests)
+set_tests_properties(routing_view PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
 install(TARGETS DuoSound RUNTIME DESTINATION .)

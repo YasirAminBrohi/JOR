@@ -1,5 +1,13 @@
 # Development status
 
+## UI refinement
+
+- The unchanged ZAVNI SVG is rendered on transparency by a shared branding widget with a restrained neutral halo. Its original paths and gradients remain unchanged.
+- The routing view is responsive, wraps long endpoint names, grows vertically for additional outputs, and uses curved paths and real measured secondary levels for activity. Device-node clicks open the corresponding controls. Device cards use scalable headphone/speaker icons, explicit checkmarks and expandable diagnostics; primary delay controls are hidden.
+- Home now has a single scrolling content area and a fixed playback bar. Devices, Settings and About also have scrollable content. Stop clears live meters and current buffer details instead of displaying stale playback as active.
+- Debug and Release builds passed 3/3 automated tests, including offscreen routing-view growth and click handling. The real UI was inspected with Wave Pro and RONIN selected, sharing started and stopped, and an expanded device reached by mouse-wheel scrolling. The Windows default returned to Wave Pro. This does not verify listening quality or long-session synchronization.
+- Screenshots of actual idle routing, active routing, expanded settings, Settings and About are in `docs/screenshots`. A separate approved design-reference screenshot was not included. Exact 1280×720, 1366×768, 1920×1080, 2560×1440 and 100–200% display-scaling combinations were not all tested; the UI was visually inspected at the available desktop size and in a restored window. A clean-PC deployment test remains outstanding.
+
 ## Desktop redesign
 
 - Added sidebar navigation, compact device rows, routing diagram, status and session metrics, light/dark/system themes, diagnostics export, minimize-to-tray and persistent window geometry. JOR PNG and ZAVNI SVG are embedded without modifying the supplied files; the Windows icon is generated from the supplied JOR image.
